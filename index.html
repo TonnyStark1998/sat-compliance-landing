@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO -->
+    <title>SAT Compliance Validator para Odoo 19 — Bloqueo automático de EFOS 69-B | Pro $249 USD</title>
+    <meta name="description" content="Protege tu empresa Odoo del riesgo fiscal SAT México. Valida RFCs contra listas 69-B y LCO automáticamente, bloquea facturas a EFOS, genera reportes PDF para auditoría. Pro $249 USD, EDI $299 USD.">
+    <meta name="keywords" content="SAT compliance Odoo, validador SAT México, lista 69-B Odoo, EFOS Odoo, cancelación CFDI Odoo, l10n_mx Odoo 19, Mexico fiscal compliance, RMF 2.7.1.34, Art 69-B CFF, contabilidad Odoo México">
+    <meta name="author" content="Tonny Velazquez">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph (LinkedIn/WhatsApp/Facebook preview) -->
+    <meta property="og:title" content="SAT Compliance Validator para Odoo 19 — Bloqueo automático EFOS 69-B">
+    <meta property="og:description" content="Protege tu empresa del riesgo fiscal SAT México con bloqueo automático de EFOS, reportes PDF para auditoría y cancelación masiva CFDI.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tonnystark1998.github.io/sat-compliance-landing/">
+    <meta property="og:image" content="https://tonnystark1998.github.io/sat-compliance-landing/img/og-preview.png">
+    <meta property="og:locale" content="es_MX">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SAT Compliance Validator para Odoo 19">
+    <meta name="twitter:description" content="Bloqueo automático de EFOS 69-B + cancelación masiva CFDI en Odoo. Cumplimiento Art. 69-B CFF.">
+    <meta name="twitter:image" content="https://tonnystark1998.github.io/sat-compliance-landing/img/og-preview.png">
+
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "SAT Compliance Validator",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Odoo 19",
+        "description": "Suite de 3 módulos para cumplimiento fiscal SAT México en Odoo 19: validación RFC contra listas 69-B/LCO, bloqueo automático de EFOS, cancelación masiva CFDI con aceptación bidireccional.",
+        "author": {
+            "@type": "Person",
+            "name": "Tonny Velazquez",
+            "email": "corner.store59@gmail.com"
+        },
+        "offers": [
+            {
+                "@type": "Offer",
+                "name": "SAT Compliance Lite (Community)",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock"
+            },
+            {
+                "@type": "Offer",
+                "name": "SAT Compliance Pro",
+                "price": "249",
+                "priceCurrency": "USD"
+            },
+            {
+                "@type": "Offer",
+                "name": "SAT Compliance EDI Add-on",
+                "price": "299",
+                "priceCurrency": "USD"
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #fafafa;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #1565C0 0%, #0d47a1 100%);
+            color: white;
+            padding: 80px 20px 60px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 2.8em;
+            margin-bottom: 16px;
+            font-weight: 700;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.2;
+        }
+        .hero .tagline {
+            font-size: 1.3em;
+            margin-bottom: 32px;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero .cta-row {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .cta {
+            display: inline-block;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .cta:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+        .cta-primary { background: #FFD600; color: #1a1a1a; }
+        .cta-secondary { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.4); }
+
+        /* Container */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 60px 0; }
+
+        /* Problem section */
+        .problem {
+            background: #fff5f5;
+            border-left: 4px solid #E01B24;
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 4px;
+        }
+        .problem h2 { color: #E01B24; margin-bottom: 16px; }
+
+        /* 3 Modules grid */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .module-card {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-top: 5px solid;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .module-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,0.15); }
+        .module-card.lite { border-color: #2196A6; }
+        .module-card.pro { border-color: #1565C0; }
+        .module-card.edi { border-color: #7B1FA2; }
+        .module-card h3 { font-size: 1.5em; margin-bottom: 8px; }
+        .module-card .price {
+            font-size: 2em;
+            font-weight: 700;
+            margin: 16px 0;
+        }
+        .module-card .price.free { color: #34A853; }
+        .module-card .price.pro { color: #1565C0; }
+        .module-card .price.edi { color: #7B1FA2; }
+        .module-card ul {
+            list-style: none;
+            margin: 16px 0;
+        }
+        .module-card ul li {
+            padding: 6px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+        .module-card ul li::before {
+            content: "✓";
+            color: #34A853;
+            font-weight: 700;
+            position: absolute;
+            left: 0;
+        }
+        .module-card .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #fff3cd;
+            color: #856404;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        .module-card .badge.beta {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Features section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+        .feature {
+            padding: 24px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .feature h4 {
+            color: #1565C0;
+            margin-bottom: 12px;
+            font-size: 1.2em;
+        }
+
+        /* Legal table */
+        .legal-table {
+            width: 100%;
+            margin-top: 32px;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .legal-table th, .legal-table td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .legal-table th {
+            background: #1565C0;
+            color: white;
+            font-weight: 600;
+        }
+        .legal-table tr:last-child td { border-bottom: none; }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        .stat {
+            padding: 32px 16px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .stat .number {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #1565C0;
+            display: block;
+        }
+        .stat .label {
+            color: #666;
+            font-size: 0.95em;
+            margin-top: 8px;
+        }
+
+        /* FAQ */
+        details {
+            background: white;
+            padding: 20px 24px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+        details summary {
+            font-weight: 600;
+            font-size: 1.1em;
+            color: #1a1a1a;
+            outline: none;
+        }
+        details[open] summary { color: #1565C0; margin-bottom: 12px; }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 50px 20px 30px;
+            text-align: center;
+        }
+        footer a { color: #FFD600; text-decoration: none; }
+        footer p { margin: 8px 0; }
+
+        h2 { font-size: 2em; margin-bottom: 20px; color: #1a1a1a; }
+        h2.centered { text-align: center; }
+        p.lead { font-size: 1.15em; max-width: 700px; margin: 0 auto 30px; text-align: center; color: #555; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2em; }
+            .hero .tagline { font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─── HERO ─── -->
+    <section class="hero">
+        <div class="container">
+            <h1>Protege tu empresa Odoo del riesgo fiscal SAT México</h1>
+            <p class="tagline">
+                Validación automática contra listas 69-B y LCO · Bloqueo de facturas a EFOS ·
+                Cancelación masiva CFDI · Aceptación bidireccional. <br>
+                <strong>Suite de 3 módulos para Odoo 19.</strong>
+            </p>
+            <div class="cta-row">
+                <a href="https://apps.odoo.com/apps/browse?repo_maintainer_id=1186124" class="cta cta-primary">
+                    Ver módulos en Odoo App Store →
+                </a>
+                <a href="#modulos" class="cta cta-secondary">
+                    Conocer las ediciones
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── PROBLEM ─── -->
+    <section>
+        <div class="container">
+            <div class="problem">
+                <h2>El problema que resuelve</h2>
+                <p>
+                    El SAT publica periódicamente listas de contribuyentes que emiten facturas
+                    simuladas (<strong>EFOS Art. 69-B CFF</strong>) o están en el Listado de
+                    Contribuyentes Obligados (LCO). Si tu empresa Odoo compra a alguno de ellos
+                    y deduce el gasto, te expones a:
+                </p>
+                <ul style="margin: 16px 0 0 24px;">
+                    <li><strong>No deducibilidad</strong> de los gastos facturados</li>
+                    <li><strong>Multas</strong> por operaciones con EFOS Definitivos</li>
+                    <li><strong>Suspensión de tu CSD</strong> (Certificado de Sello Digital)</li>
+                    <li>Cartas invitación, revisiones y auditorías del SAT</li>
+                </ul>
+                <p style="margin-top: 16px;">
+                    <strong>Revisar manualmente</strong> contra cientos de proveedores es inviable.
+                    Estos módulos lo hacen <strong>automáticamente cada día</strong>.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── STATS ─── -->
+    <section style="background: white;">
+        <div class="container">
+            <h2 class="centered">Probado con datos reales</h2>
+            <div class="stats">
+                <div class="stat">
+                    <span class="number">14,000+</span>
+                    <span class="label">RFCs reales del SAT descargados</span>
+                </div>
+                <div class="stat">
+                    <span class="number">5,000</span>
+                    <span class="label">Partners validados en 2.5 segundos</span>
+                </div>
+                <div class="stat">
+                    <span class="number">9/9</span>
+                    <span class="label">Tests E2E pasando en Odoo 19</span>
+                </div>
+                <div class="stat">
+                    <span class="number">3 días</span>
+                    <span class="label">Plazo aceptación receptor (Regla 2.7.1.34 RMF)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── 3 MODULES ─── -->
+    <section id="modulos">
+        <div class="container">
+            <h2 class="centered">Tres ediciones para todo presupuesto</h2>
+            <p class="lead">Empieza gratis con Lite. Sube a Pro cuando necesites bloqueo automático.
+                Agrega EDI cuando manejes volumen de cancelaciones.</p>
+
+            <div class="modules-grid">
+                <!-- LITE -->
+                <div class="module-card lite">
+                    <h3>SAT Compliance Lite</h3>
+                    <span class="badge" style="background: #d4edda; color: #155724;">FREE</span>
+                    <div class="price free">GRATIS</div>
+                    <p style="color: #666; margin-bottom: 12px;">LGPL-3 · Para conocer el producto</p>
+                    <ul>
+                        <li>Descarga diaria automática listas SAT (69-B + LCO)</li>
+                        <li>Visualización de listas con filtros y búsqueda</li>
+                        <li>Estado SAT en cada partner con badge de color</li>
+                        <li>Score de riesgo 0-100 por proveedor</li>
+                        <li>Dashboard básico (vista lista)</li>
+                        <li>Bitácora de descargas con hash SHA-256</li>
+                    </ul>
+                    <p style="color: #999; font-size: 0.9em; margin-top: 16px;">
+                        Limitación: solo informa, no bloquea ni genera reportes oficiales.
+                    </p>
+                </div>
+
+                <!-- PRO -->
+                <div class="module-card pro">
+                    <h3>SAT Compliance Pro</h3>
+                    <span class="badge" style="background: #cfe2ff; color: #0a58ca;">MÁS VENDIDO</span>
+                    <div class="price pro">$249 USD</div>
+                    <p style="color: #666; margin-bottom: 12px;">OPL-1 · Pago único, updates de por vida</p>
+                    <ul>
+                        <li><strong>Bloqueo HARD</strong> de facturas a EFOS 69-B Definitivo</li>
+                        <li><strong>Override Admin SAT</strong> con justificación auditable</li>
+                        <li><strong>Reporte PDF "Constancia de Verificación SAT"</strong></li>
+                        <li><strong>Lector QR de CSF</strong> (Constancia Situación Fiscal)</li>
+                        <li>Bloqueo configurable: Facturas + Compras + Ventas</li>
+                        <li>Snapshot de evidencia al confirmar factura</li>
+                        <li>Dashboard avanzado con Kanban + filtros premium</li>
+                    </ul>
+                </div>
+
+                <!-- EDI -->
+                <div class="module-card edi">
+                    <h3>SAT Compliance EDI</h3>
+                    <span class="badge beta">BETA SW Sapien</span>
+                    <div class="price edi">$299 USD</div>
+                    <p style="color: #666; margin-bottom: 12px;">OPL-1 · Requiere Pro + Odoo Enterprise</p>
+                    <ul>
+                        <li><strong>Cancelación masiva CFDI</strong> desde lista facturas</li>
+                        <li><strong>Aceptación bidireccional del Receptor</strong> ⭐ Único en App Store</li>
+                        <li>2 PACs: FINKOK/Quadrum (producción) + SW Sapien (BETA)</li>
+                        <li>Wizard upload CSD con file picker (no más base64)</li>
+                        <li>Alertas vencimiento CSD por email (cron diario)</li>
+                        <li>Botón "Probar conexión PAC"</li>
+                        <li>Bitácora completa con respuesta XML del SAT</li>
+                    </ul>
+                    <p style="color: #155724; background: #d4edda; padding: 8px 12px; border-radius: 4px; margin-top: 16px; font-size: 0.9em;">
+                        💰 <strong>Bundle Pro + EDI = $548 USD</strong> (Pro requerido como dependencia)
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── KEY FEATURES ─── -->
+    <section style="background: white;">
+        <div class="container">
+            <h2 class="centered">Por qué este es diferente</h2>
+            <div class="features">
+                <div class="feature">
+                    <h4>⚖️ 100% conforme a normativa SAT</h4>
+                    <p>Implementa bloqueo de 2 niveles según Art. 69-B CFF: HARD-block absoluto para EFOS Definitivo (5° párrafo) + WARNING override-able para Presunto/LCO/No Localizado (1-3° párrafo).</p>
+                </div>
+                <div class="feature">
+                    <h4>📅 Plazo de 3 días hábiles correctos</h4>
+                    <p>Calcula días hábiles excluyendo sábados, domingos y calendario inhábil SAT configurable. La competencia usa erróneamente "72 horas naturales" — eso te puede costar.</p>
+                </div>
+                <div class="feature">
+                    <h4>🔄 Único módulo bidireccional</h4>
+                    <p>Maneja cancelaciones EMITIDAS (tú cancelas) Y RECIBIDAS (proveedor te quiere cancelar). El receptor decide en 3 días o auto-acepta. Ningún otro módulo del App Store tiene esto.</p>
+                </div>
+                <div class="feature">
+                    <h4>🔐 Snapshot de evidencia</h4>
+                    <p>Al confirmar cada factura guarda el estado SAT del proveedor + timestamp + hash de la lista usada. Si el SAT cambia algo después, tú tienes la evidencia exacta para el auditor.</p>
+                </div>
+                <div class="feature">
+                    <h4>📄 Reporte PDF oficial</h4>
+                    <p>"Constancia de Verificación SAT" deliverable al auditor con: estado del proveedor, fecha de consulta, hash de la lista, firma del Admin SAT. Conforme Art. 28 CFF.</p>
+                </div>
+                <div class="feature">
+                    <h4>⚡ Performance probada</h4>
+                    <p>Recompute de 5,000 partners contra 14,000+ RFCs en 2.2 segundos (13 ms/partner). Optimizado con search_read batched, sin queries N+1.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── LEGAL COMPLIANCE ─── -->
+    <section>
+        <div class="container">
+            <h2 class="centered">Cumplimiento normativo verificable</h2>
+            <table class="legal-table">
+                <thead>
+                    <tr>
+                        <th>Norma</th>
+                        <th>Qué exige</th>
+                        <th>Cómo lo cumple el módulo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Art. 69-B CFF, 5° párrafo</strong></td>
+                        <td>"Operaciones con EFOS Definitivo NO producen efecto fiscal"</td>
+                        <td>HARD-block absoluto, no se puede facturar ni con override</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Art. 69-B CFF, 1-3° párrafo</strong></td>
+                        <td>EFOS Presunto: permite operar mientras se desvirtúa la presunción</td>
+                        <td>WARNING override-able por Admin SAT con justificación auditable</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Regla 2.7.1.34 RMF</strong></td>
+                        <td>Plazo 3 días hábiles para aceptación del receptor</td>
+                        <td>Calcula excluyendo sáb/dom + calendario inhábil SAT</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Regla 2.7.1.35 RMF</strong></td>
+                        <td>Cancelaciones sin aceptación (montos chicos, tipos P/N/T/E, etc.)</td>
+                        <td>Clasificación automática vía requires_receiver_acceptance()</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Art. 29-A CFF</strong></td>
+                        <td>Motivos cancelación 01-04, UUID sustituto para motivo 01</td>
+                        <td>Validación regex + existencia local + mismo RFC + posted</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Art. 28 CFF</strong></td>
+                        <td>Conservación de contabilidad y evidencia documental</td>
+                        <td>Reporte PDF + snapshot al confirmar + bitácora hash SHA-256</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ─── FAQ ─── -->
+    <section style="background: white;">
+        <div class="container">
+            <h2 class="centered">Preguntas frecuentes</h2>
+
+            <details>
+                <summary>¿Necesito Odoo Enterprise?</summary>
+                <p>
+                    <strong>Para Lite y Pro:</strong> NO. Funcionan tanto en Odoo Community como Enterprise.<br>
+                    <strong>Para EDI:</strong> Sí. Requiere <code>l10n_mx_edi</code> que es módulo Enterprise.
+                </p>
+            </details>
+
+            <details>
+                <summary>¿Es de pago único o suscripción?</summary>
+                <p>
+                    Pago único. Compras una vez y recibes todas las versiones futuras gratis vía Odoo Apps.
+                    Sin suscripciones, sin renovaciones obligatorias.
+                </p>
+            </details>
+
+            <details>
+                <summary>¿Cómo recibo las actualizaciones?</summary>
+                <p>
+                    Automáticamente vía Odoo Apps. Cuando publicamos una nueva versión (ej: SW Sapien
+                    certificado), tu instalación detecta el update y lo aplica con un click.
+                </p>
+            </details>
+
+            <details>
+                <summary>¿Por qué SW Sapien está marcado como BETA?</summary>
+                <p>
+                    El adaptador SW Sapien está implementado y compila pero pendiente de
+                    certificación E2E con credenciales finales del proveedor. FINKOK y Quadrum
+                    están 100% productivos. Si tu empresa usa solo SW Sapien, te recomendamos
+                    esperar al update v19.0.1.0.0 (estimado Q3 2026). Tu compra incluye ese update gratis.
+                </p>
+            </details>
+
+            <details>
+                <summary>¿Qué PAC me recomiendan?</summary>
+                <p>
+                    Si vas a iniciar nuevo: <strong>FINKOK</strong> (validado E2E, buen soporte en español MX).
+                    Si ya tienes contrato con Quadrum: úsalo, también está validado.
+                    Si usas SW Sapien: espera al update v19.0.1.0.0 o usa modo dry-run mientras se certifica.
+                </p>
+            </details>
+
+            <details>
+                <summary>¿El módulo conecta directo al SAT?</summary>
+                <p>
+                    NO. Eso requeriría e.firma del cliente (prohibido por Art. 17-D CFF para terceros).
+                    El módulo descarga CSVs públicos de <code>omawww.sat.gob.mx</code> y para
+                    cancelación CFDI delega al PAC autorizado (FINKOK/Quadrum/SW Sapien).
+                </p>
+            </details>
+
+            <details>
+                <summary>¿Cómo es el soporte?</summary>
+                <p>
+                    Email a <code>corner.store59@gmail.com</code>. Respuesta en 24-48 hrs hábiles
+                    para los módulos pagos (Pro y EDI). Para Lite es best-effort.
+                </p>
+            </details>
+
+            <details>
+                <summary>¿Política de reembolsos?</summary>
+                <p>
+                    Para Lite: gratis, sin reembolso aplicable.<br>
+                    Para Pro: sin reembolsos (módulo 100% productivo, features documentados).<br>
+                    Para EDI BETA: sin reembolsos por features marcadas como BETA. Lee README antes
+                    de comprar.
+                </p>
+            </details>
+        </div>
+    </section>
+
+    <!-- ─── CTA FINAL ─── -->
+    <section style="background: linear-gradient(135deg, #1565C0 0%, #0d47a1 100%); color: white; text-align: center;">
+        <div class="container">
+            <h2 style="color: white;">¿Listo para proteger tu empresa?</h2>
+            <p class="lead" style="color: rgba(255,255,255,0.9);">
+                Instala SAT Compliance Lite gratis y prueba el dashboard con tus propios datos.
+                Sube a Pro cuando necesites bloqueo automático y reportes oficiales.
+            </p>
+            <a href="https://apps.odoo.com/apps/browse?repo_maintainer_id=1186124" class="cta cta-primary">
+                Ver en Odoo Apps Store →
+            </a>
+        </div>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer>
+        <div class="container">
+            <p><strong>SAT Compliance Validator</strong> · Suite Odoo 19</p>
+            <p>Desarrollado por Tonny Velazquez</p>
+            <p>Soporte: <a href="mailto:corner.store59@gmail.com">corner.store59@gmail.com</a></p>
+            <p style="margin-top: 24px; color: #666;">
+                Validador automático de listas SAT (69-B EFOS, LCO) y cancelación masiva CFDI
+                para empresas mexicanas en Odoo. Cumplimiento Art. 69-B CFF, Reglas 2.7.1.34/35 RMF.
+            </p>
+            <p style="margin-top: 16px; font-size: 0.85em; color: #555;">
+                © 2026 Tonny Velazquez · Lite es LGPL-3 (open source), Pro/EDI son OPL-1 (propietarios)
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
